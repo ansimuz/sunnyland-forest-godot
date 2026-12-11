@@ -1,5 +1,5 @@
 extends CanvasLayer
-## HUD: zanahorias = vidas, contador de estrellas y mensajes.
+## HUD: carrots = lives, star counter and messages.
 
 const CARROT_TEX := preload("res://assets/misc/carrot.png")
 const STAR_TEX := preload("res://assets/misc/star.png")

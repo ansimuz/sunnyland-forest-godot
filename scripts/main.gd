@@ -1,5 +1,5 @@
 extends Node2D
-## Escena principal: cuenta las estrellas del nivel e inicia la partida.
+## Main scene: counts the level stars and starts the game.
 
 
 func _ready() -> void:

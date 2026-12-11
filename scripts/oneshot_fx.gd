@@ -1,5 +1,5 @@
 extends AnimatedSprite2D
-## Efecto que se reproduce una vez y desaparece.
+## Effect that plays once and then frees itself.
 
 
 func _ready() -> void:

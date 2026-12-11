@@ -1,5 +1,5 @@
 extends CharacterBody2D
-## La conejita: corre, salta, aplasta enemigos cayendo sobre ellos.
+## The bunny girl: runs, jumps and stomps enemies by landing on them.
 
 const SPEED := 95.0
 const ACCEL := 700.0
@@ -38,7 +38,7 @@ func _physics_process(delta: float) -> void:
 	_hurt = max(_hurt - delta, 0.0)
 	sprite.visible = _invincible <= 0.0 or int(_invincible * 20.0) % 2 == 0
 
-	# Gravedad
+	# Gravity
 	if not is_on_floor():
 		velocity.y = min(velocity.y + GRAVITY * delta, MAX_FALL)
 		_coyote = max(_coyote - delta, 0.0)
@@ -49,14 +49,14 @@ func _physics_process(delta: float) -> void:
 	if _hurt <= 0.0 and not Game.finished:
 		dir = Input.get_axis("move_left", "move_right")
 
-	# Movimiento horizontal
+	# Horizontal movement
 	if dir != 0.0:
 		velocity.x = move_toward(velocity.x, dir * SPEED, ACCEL * delta)
 		sprite.flip_h = dir < 0.0
 	elif _hurt <= 0.0:
 		velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 
-	# Salto con coyote time y buffer
+	# Jump with coyote time and input buffer
 	_jump_buffer = max(_jump_buffer - delta, 0.0)
 	if Input.is_action_just_pressed("jump") and not Game.finished:
 		_jump_buffer = JUMP_BUFFER
@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		_jump_buffer = 0.0
 		_coyote = 0.0
-	# Salto variable: soltar el botón corta el salto
+	# Variable jump: releasing the button cuts the jump short
 	if Input.is_action_just_released("jump") and velocity.y < -80.0:
 		velocity.y = -80.0
 
@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 	_check_stomps()
 	_update_animation()
 
-	# Caer al vacío
+	# Falling into a pit
 	if global_position.y > 300.0:
 		_take_damage(true)
 
@@ -88,7 +88,7 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 	var enemy := area.owner
 	if enemy == null or not enemy.is_in_group("enemies") or enemy.get("dead"):
 		return
-	# Si vamos cayendo y nuestros pies están arriba del centro del enemigo: ¡aplastado!
+	# If we're falling and our feet are above the enemy's center: stomp!
 	var feet_y := global_position.y + 10.0
 	if velocity.y > 0.0 and feet_y < area.global_position.y + 2.0:
 		enemy.stomp()

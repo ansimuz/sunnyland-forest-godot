@@ -1,5 +1,5 @@
 extends Enemy
-## Babosa: camina y se da la vuelta en paredes y orillas.
+## Slug: walks and turns around at walls and ledges.
 
 @export var speed := 22.0
 @export var start_left := true
@@ -24,6 +24,6 @@ func _physics_process(delta: float) -> void:
 	if body.is_on_wall() or (body.is_on_floor() and not floor_ray.is_colliding()):
 		_dir = -_dir
 	sprite.flip_h = _dir > 0.0
-	# Mantener el nodo raíz sobre el cuerpo físico
+	# Keep the root node on top of the physics body
 	global_position += body.position
 	body.position = Vector2.ZERO

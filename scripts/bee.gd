@@ -1,5 +1,5 @@
 extends Enemy
-## Abeja: vuela de lado a lado ondulando.
+## Bee: flies side to side in a wavy pattern.
 
 @export var range_x := 48.0
 @export var range_y := 10.0

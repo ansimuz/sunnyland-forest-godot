@@ -1,5 +1,5 @@
 extends Node
-## Estado global de la partida: vidas (zanahorias) y estrellas.
+## Global game state: lives (carrots), stars and music.
 
 signal lives_changed(lives: int)
 signal stars_changed(collected: int, total: int)

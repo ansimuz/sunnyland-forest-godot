@@ -1,5 +1,5 @@
 extends Enemy
-## Planta piraña: se queda quieta y muerde de vez en cuando.
+## Piranha plant: stays in place and bites every now and then.
 
 @onready var sprite: AnimatedSprite2D = $Sprite
 

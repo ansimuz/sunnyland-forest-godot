@@ -1,9 +1,9 @@
 extends Node
-## Genera los recursos y escenas del demo a partir de los spritesheets.
-## Uso:  godot --headless --path . res://tools/build.tscn
+## Generates the demo resources and scenes from the spritesheets.
+## Usage:  godot --headless --path . res://tools/build.tscn
 ##
-## Crea: resources/*.tres (SpriteFrames, TileSet), scenes/*.tscn y icon.png.
-## El nivel se describe abajo en build_level() en coordenadas de tile (16px).
+## Creates: resources/*.tres (SpriteFrames, TileSet), scenes/*.tscn and icon.png.
+## The level is described below in build_level() using tile coordinates (16px).
 
 const T := 16
 const W := 128
@@ -15,7 +15,7 @@ const L_ENEMY := 4
 const L_HITBOX := 8
 const L_PICKUP := 16
 
-# Coordenadas en tileset.png
+# Coordinates in tileset.png
 const GRASS_L := Vector2i(7, 3)
 const GRASS_M := [Vector2i(8, 3), Vector2i(9, 3)]
 const GRASS_R := Vector2i(10, 3)
@@ -141,7 +141,7 @@ func build_tileset() -> void:
 	ResourceSaver.save(ts, "res://resources/tileset.tres")
 
 
-# ---------------------------------------------------------------- Escenas de actores
+# ---------------------------------------------------------------- Actor scenes
 
 func _rect(size: Vector2) -> CollisionShape2D:
 	var cs := CollisionShape2D.new()
@@ -198,14 +198,14 @@ func _save_scene(root: Node, path: String) -> void:
 
 
 func build_actor_scenes() -> void:
-	# Efecto de muerte de enemigo
+	# Enemy death effect
 	var fx := _sprite("res://resources/enemy_death_frames.tres", "default")
 	fx.name = "EnemyDeath"
 	fx.autoplay = ""
 	fx.set_script(load("res://scripts/oneshot_fx.gd"))
 	_save_scene(fx, "res://scenes/enemy_death.tscn")
 
-	# Jugadora (origen = centro del cuerpo, pies en y=+10)
+	# Player (origin = body center, feet at y=+10)
 	var p := CharacterBody2D.new()
 	p.name = "Player"
 	p.set_script(load("res://scripts/player.gd"))
@@ -237,7 +237,7 @@ func build_actor_scenes() -> void:
 	p.add_child(cam)
 	_save_scene(p, "res://scenes/player.tscn")
 
-	# Babosa (origen = pies)
+	# Slug (origin = feet)
 	var s := Node2D.new()
 	s.name = "Slug"
 	s.set_script(load("res://scripts/slug.gd"))
@@ -263,7 +263,7 @@ func build_actor_scenes() -> void:
 	body.add_child(_hitbox(Vector2(0, -7), Vector2(18, 12)))
 	_save_scene(s, "res://scenes/slug.tscn")
 
-	# Abeja (origen = centro)
+	# Bee (origin = center)
 	var b := Node2D.new()
 	b.name = "Bee"
 	b.set_script(load("res://scripts/bee.gd"))
@@ -272,7 +272,7 @@ func build_actor_scenes() -> void:
 	b.add_child(_hitbox(Vector2(0, 0), Vector2(18, 16)))
 	_save_scene(b, "res://scenes/bee.tscn")
 
-	# Planta piraña (origen = pies)
+	# Piranha plant (origin = feet)
 	var pl := Node2D.new()
 	pl.name = "Piranha"
 	pl.set_script(load("res://scripts/piranha.gd"))
@@ -284,7 +284,7 @@ func build_actor_scenes() -> void:
 	pl.add_child(_hitbox(Vector2(0, -16), Vector2(18, 30)))
 	_save_scene(pl, "res://scenes/piranha.tscn")
 
-	# Estrella y zanahoria
+	# Star and carrot
 	for info in [["Star", "star_frames", 6.0, 0], ["Carrot", "carrot_frames", 7.0, 1]]:
 		var a := Area2D.new()
 		a.name = info[0]
@@ -297,9 +297,9 @@ func build_actor_scenes() -> void:
 		_save_scene(a, "res://scenes/%s.tscn" % String(info[0]).to_lower())
 
 
-# ---------------------------------------------------------------- Nivel
+# ---------------------------------------------------------------- Level
 
-var grid := []  # grid[y][x] -> "" vacío, "#" tierra, "B" caja, "=" tronco
+var grid := []  # grid[y][x] -> "" empty, "#" ground, "B" crate, "=" log
 
 
 func _fill(x0: int, x1: int, top: int, ch := "#") -> void:
@@ -337,7 +337,7 @@ func build_level() -> void:
 		row.fill("")
 		grid.append(row)
 
-	# --- Terreno (x0, x1, fila superior). El suelo base está en la fila 12.
+	# --- Terrain (x0, x1, top row). Base ground is at row 12.
 	_fill(0, 21, 12)
 	_fill(14, 18, 10)
 	_fill(25, 41, 12)
@@ -357,7 +357,7 @@ func build_level() -> void:
 	root.name = "Main"
 	root.set_script(load("res://scripts/main.gd"))
 
-	# --- Fondo con parallax
+	# --- Parallax background
 	for info in [["Background", "background.png", 192, 0.15, 4], ["Middleground", "middleground.png", 384, 0.45, 3]]:
 		var px := Parallax2D.new()
 		px.name = info[0]
@@ -372,7 +372,7 @@ func build_level() -> void:
 		px.add_child(spr)
 		root.add_child(px)
 
-	# --- Decoración (detrás del terreno)
+	# --- Decoration (behind the terrain)
 	var decor := Node2D.new()
 	decor.name = "Decor"
 	decor.z_index = -1
@@ -428,7 +428,7 @@ func build_level() -> void:
 	root.add_child(tiles)
 	root.add_child(grass)
 
-	# --- Paredes invisibles en los extremos
+	# --- Invisible walls at both ends
 	var bounds := StaticBody2D.new()
 	bounds.name = "Bounds"
 	bounds.collision_layer = L_WORLD
@@ -438,7 +438,7 @@ func build_level() -> void:
 		bounds.add_child(cs)
 	root.add_child(bounds)
 
-	# --- Checkpoints (reaparición al caer)
+	# --- Checkpoints (respawn after falling)
 	var cps := Node2D.new()
 	cps.name = "Checkpoints"
 	root.add_child(cps)
@@ -449,7 +449,7 @@ func build_level() -> void:
 		m.add_to_group("checkpoints", true)
 		cps.add_child(m)
 
-	# --- Estrellas y zanahorias (centro del tile)
+	# --- Stars and carrots (tile center)
 	var pickups := Node2D.new()
 	pickups.name = "Pickups"
 	root.add_child(pickups)
@@ -466,7 +466,7 @@ func build_level() -> void:
 		n.position = Vector2(ca[0] * T + 8, ca[1] * T + 8)
 		pickups.add_child(n)
 
-	# --- Enemigos
+	# --- Enemies
 	var enemies := Node2D.new()
 	enemies.name = "Enemies"
 	root.add_child(enemies)
@@ -486,7 +486,7 @@ func build_level() -> void:
 		n.position = Vector2(pi[0] * T + 8, pi[1] * T)
 		enemies.add_child(n)
 
-	# --- Jugadora
+	# --- Player
 	var player: Node2D = load("res://scenes/player.tscn").instantiate()
 	player.position = Vector2(3 * T + 8, 12 * T - 10)
 	root.add_child(player)

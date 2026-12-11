@@ -1,6 +1,6 @@
 extends Node
-## Herramienta de prueba: toma capturas del nivel en varias posiciones.
-## Uso: godot --path . res://tools/shot.tscn -- <carpeta_salida>
+## Test tool: takes screenshots of the level at several positions and checks stomp/damage.
+## Usage: godot --path . res://tools/shot.tscn -- <output_folder>
 
 var out := "user://"
 
@@ -16,7 +16,7 @@ func _ready() -> void:
 	cam.position_smoothing_enabled = false
 	await _frames(40)
 	_save("00_start")
-	# Correr a la derecha 2.5 s y saltar
+	# Run right and jump
 	Input.action_press("move_right")
 	await get_tree().create_timer(1.0).timeout
 	Input.action_press("jump")
@@ -32,7 +32,7 @@ func _ready() -> void:
 		await get_tree().create_timer(1.0).timeout
 		_save("x%d" % x)
 		print("x ", x, " pos ", player.global_position, " lives ", Game.lives, " stars ", Game.stars)
-	# Prueba de aplastar: caer sobre una babosa
+	# Stomp test: fall onto a slug
 	var slug: Node2D = null
 	for e in get_tree().get_nodes_in_group("enemies"):
 		if e.name.begins_with("Slug"):
@@ -45,7 +45,7 @@ func _ready() -> void:
 	_save("stomp")
 	await get_tree().create_timer(0.5).timeout
 	print("stomp: enemies ", n_before, " -> ", get_tree().get_nodes_in_group("enemies").size(), " lives ", Game.lives)
-	# Prueba de daño: caminar hacia otra babosa
+	# Damage test: walk into another slug
 	var slug2: Node2D = get_tree().get_nodes_in_group("enemies")[0]
 	player.global_position = slug2.global_position + Vector2(-40, -12)
 	player.velocity = Vector2.ZERO

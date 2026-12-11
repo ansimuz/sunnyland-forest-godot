@@ -1,6 +1,6 @@
 class_name Enemy
 extends Node2D
-## Base de los enemigos. Se aplastan saltando encima.
+## Base class for enemies. They are defeated by jumping on them.
 
 const DEATH_FX := preload("res://scenes/enemy_death.tscn")
 

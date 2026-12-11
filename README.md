@@ -1,51 +1,51 @@
-# Sunny Land Forest — Demo Godot 4
+# Sunny Land Forest — Godot 4 Demo
 
-Demo de plataformas hecho en **Godot 4.6** con el pack de pixel art **Sunny Land Forest** de [Ansimuz](https://ansimuz.com).
+A platformer demo made with **Godot 4.6** using the **Sunny Land Forest** pixel art pack by [Ansimuz](https://ansimuz.com).
 
-Una conejita recorre el bosque saltando sobre los enemigos y juntando estrellitas.
+A bunny girl runs through the forest, stomping on enemies and collecting stars.
 
-**▶ Juega en el navegador:** https://ansimuz.github.io/sunnyland-forest-godot/
+**▶ Play in your browser:** https://ansimuz.github.io/sunnyland-forest-godot/
 
-## Cómo se juega
+## How to play
 
-| Acción | Teclas |
+| Action | Keys |
 | --- | --- |
-| Moverse | ← → / A D / stick o cruceta |
-| Saltar | Espacio / Z / W / ↑ / botón A |
-| Reiniciar | R / Enter |
+| Move | ← → / A D / stick or d-pad |
+| Jump | Space / Z / W / ↑ / A button |
+| Restart | R / Enter |
 
-- **3 vidas**, marcadas con las zanahorias del HUD. Tocar a un enemigo o caer al vacío quita una.
-- **Salta encima** de babosas, abejas y plantas piraña para eliminarlas (mantén saltar para rebotar más alto).
-- Junta las **14 estrellas** para ganar. Las zanahorias del nivel recuperan una vida.
+- **3 lives**, shown as carrots in the HUD. Touching an enemy or falling into a pit costs one life.
+- **Jump on** slugs, bees and piranha plants to defeat them (hold jump to bounce higher).
+- Collect all **14 stars** to win. Carrots placed in the level restore one life.
 
-## Estructura
+## Project structure
 
 ```
-assets/        Spritesheets, tileset, fondos, props y música (Walky Talky)
-scripts/       game.gd (autoload: vidas/estrellas/música), player, enemigos, pickups, HUD
-scenes/        Escenas generadas: main, player, slug, bee, piranha, star, carrot, enemy_death
-resources/     SpriteFrames y TileSet generados
-tools/         build.gd: genera recursos, escenas y el nivel · shot.gd: capturas de prueba
-docs/          Exportación web (GitHub Pages)
+assets/        Spritesheets, tileset, backgrounds, props and music (Walky Talky)
+scripts/       game.gd (autoload: lives/stars/music), player, enemies, pickups, HUD
+scenes/        Generated scenes: main, player, slug, bee, piranha, star, carrot, enemy_death
+resources/     Generated SpriteFrames and TileSet
+tools/         build.gd: generates resources, scenes and the level · shot.gd: test screenshots
+docs/          Web export (GitHub Pages)
 ```
 
-El nivel se describe en código en `tools/build.gd` (`build_level()`), en coordenadas de tile de 16 px.
-Para regenerar recursos y escenas después de cambiarlo:
+The level is defined in code in `tools/build.gd` (`build_level()`), using 16 px tile coordinates.
+To regenerate resources and scenes after changing it:
 
 ```bash
 godot --headless --path . res://tools/build.tscn
 ```
 
-También puedes editar `scenes/main.tscn` directamente en el editor (el TileMapLayer, enemigos y estrellas son nodos normales),
-pero ten en cuenta que volver a correr el build lo sobrescribe.
+You can also edit `scenes/main.tscn` directly in the editor (the TileMapLayer, enemies and stars are regular nodes),
+but keep in mind that running the build again will overwrite it.
 
-Exportar la versión web:
+To export the web version:
 
 ```bash
 godot --headless --path . --export-release "Web" docs/index.html
 ```
 
-## Créditos
+## Credits
 
-- Arte: Sunny Land Forest por Ansimuz.
-- Música: "Walky Talky".
+- Art: Sunny Land Forest by Ansimuz.
+- Music: "Walky Talky".

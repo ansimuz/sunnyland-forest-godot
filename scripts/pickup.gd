@@ -1,5 +1,5 @@
 extends Area2D
-## Estrella o zanahoria que se recoge al tocarla.
+## Star or carrot collected on touch.
 
 enum Kind { STAR, CARROT }
 
