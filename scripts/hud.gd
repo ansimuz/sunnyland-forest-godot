@@ -49,8 +49,8 @@ func _ready() -> void:
 
 	Game.lives_changed.connect(_on_lives_changed)
 	Game.stars_changed.connect(_on_stars_changed)
-	Game.game_over.connect(_show.bind("GAME OVER", "Presiona R para reintentar"))
-	Game.level_won.connect(_show.bind("¡GANASTE!", "Juntaste todas las estrellas - R para jugar otra vez"))
+	Game.game_over.connect(_show.bind("GAME OVER", "Press R to try again"))
+	Game.level_won.connect(_show.bind("YOU WIN!", "You collected every star - press R to play again"))
 	_on_lives_changed(Game.lives)
 	_on_stars_changed(Game.stars, Game.total_stars)
 
