@@ -19,7 +19,7 @@ var _music: AudioStreamPlayer
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_music = AudioStreamPlayer.new()
-	var stream: AudioStreamOggVorbis = load("res://assets/music/walkyandtalky.ogg")
+	var stream: AudioStreamOggVorbis = load("res://assets/music/hurt_and_heart.ogg")
 	stream.loop = true
 	_music.stream = stream
 	_music.volume_db = -6.0

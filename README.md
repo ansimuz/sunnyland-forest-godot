@@ -21,7 +21,7 @@ A bunny girl runs through the forest, stomping on enemies and collecting stars.
 ## Project structure
 
 ```
-assets/        Spritesheets, tileset, backgrounds, props and music (Walky Talky)
+assets/        Spritesheets, tileset, backgrounds, props and music (Hurt and Heart)
 scripts/       game.gd (autoload: lives/stars/music), player, enemies, pickups, HUD
 scenes/        Generated scenes: main, player, slug, bee, piranha, star, carrot, enemy_death
 resources/     Generated SpriteFrames and TileSet
@@ -48,4 +48,4 @@ godot --headless --path . --export-release "Web" docs/index.html
 ## Credits
 
 - Art: Sunny Land Forest by Ansimuz.
-- Music: "Walky Talky".
+- Music: "Hurt and Heart".
