@@ -16,6 +16,7 @@ A bunny girl runs through the forest, stomping on enemies and collecting stars.
 
 - **3 lives**, shown as carrots in the HUD. Touching an enemy or falling into a pit costs one life.
 - **Jump on** slugs, bees and piranha plants to defeat them (hold jump to bounce higher).
+- **Piranha plants spit fireballs** when you get close. Fireballs can't be stomped: jump over them.
 - Collect all **14 stars** to win. Carrots placed in the level restore one life.
 
 ## Project structure
@@ -23,7 +24,7 @@ A bunny girl runs through the forest, stomping on enemies and collecting stars.
 ```
 assets/        Spritesheets, tileset, backgrounds, props and music (Hurt and Heart)
 scripts/       game.gd (autoload: lives/stars/music), player, enemies, pickups, HUD
-scenes/        Generated scenes: main, player, slug, bee, piranha, star, carrot, enemy_death
+scenes/        Generated scenes: main, player, slug, bee, piranha, fireball, star, carrot, enemy_death
 resources/     Generated SpriteFrames and TileSet
 tools/         build.gd: generates resources, scenes and the level · shot.gd: test screenshots
 docs/          Web export (GitHub Pages)

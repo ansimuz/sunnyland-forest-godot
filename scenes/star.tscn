@@ -6,14 +6,14 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_8d8bx"]
 radius = 6.0
 
-[node name="Star" type="Area2D" unique_id=936030052]
+[node name="Star" type="Area2D" unique_id=1455406626]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("1_j6vao")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2037488437]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=976530795]
 sprite_frames = ExtResource("2_ef0hr")
 autoplay = "default"
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1897814988]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=2041859248]
 shape = SubResource("CircleShape2D_8d8bx")

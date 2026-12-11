@@ -85,6 +85,12 @@ func _check_stomps() -> void:
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if _dead:
 		return
+	# Projectiles (fireballs) always hurt, you can't stomp them
+	if area.is_in_group("hazards"):
+		if _invincible <= 0.0:
+			_take_damage(false, area.global_position.x)
+			area.pop()
+		return
 	var enemy := area.owner
 	if enemy == null or not enemy.is_in_group("enemies") or enemy.get("dead"):
 		return

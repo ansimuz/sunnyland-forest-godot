@@ -9,28 +9,28 @@ size = Vector2(10, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qlg0r"]
 size = Vector2(12, 20)
 
-[node name="Player" type="CharacterBody2D" unique_id=11317156 groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1384245508 groups=["player"]]
 collision_layer = 2
 floor_snap_length = 4.0
 script = ExtResource("1_g2els")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1681110313]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=902759185]
 position = Vector2(0, -6)
 sprite_frames = ExtResource("2_qhqgy")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=2041733166]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=2023140806]
 shape = SubResource("RectangleShape2D_dqkch")
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=536851760]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=597848039]
 collision_layer = 0
 collision_mask = 8
 
-[node name="Collision" type="CollisionShape2D" parent="Hurtbox" unique_id=1808911018]
+[node name="Collision" type="CollisionShape2D" parent="Hurtbox" unique_id=567616578]
 shape = SubResource("RectangleShape2D_qlg0r")
 
-[node name="Camera" type="Camera2D" parent="." unique_id=184517072]
+[node name="Camera" type="Camera2D" parent="." unique_id=12373136]
 limit_left = 0
 limit_top = 0
 limit_right = 2048

@@ -26,6 +26,13 @@ const CRATE := Vector2i(8, 7)
 const LOG := [Vector2i(4, 0), Vector2i(5, 0)]
 const DECOR := [Vector2i(8, 2), Vector2i(9, 2)]
 
+# Pixel adjustments to props, tweaked by hand in the editor
+const PROP_NUDGE := {
+	"tree_9": Vector2(-25, 17),
+	"tree_64": Vector2(19, 17),
+	"tree_97": Vector2(-37, 31),
+}
+
 
 func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute("res://resources")
@@ -272,6 +279,16 @@ func build_actor_scenes() -> void:
 	b.add_child(_hitbox(Vector2(0, 0), Vector2(18, 16)))
 	_save_scene(b, "res://scenes/bee.tscn")
 
+	# Fireball (spit by the piranha plant; drawn in code)
+	var fb := Area2D.new()
+	fb.name = "Fireball"
+	fb.set_script(load("res://scripts/fireball.gd"))
+	fb.collision_layer = L_HITBOX
+	fb.collision_mask = L_WORLD
+	fb.z_index = 2
+	fb.add_child(_circle(4.0))
+	_save_scene(fb, "res://scenes/fireball.tscn")
+
 	# Piranha plant (origin = feet)
 	var pl := Node2D.new()
 	pl.name = "Piranha"
@@ -391,6 +408,7 @@ func build_level() -> void:
 		spr.centered = false
 		var sz: Vector2 = spr.texture.get_size()
 		spr.position = Vector2(pr[1] * T + 8 - floor(sz.x / 2), pr[2] * T + 3 - sz.y)
+		spr.position += PROP_NUDGE.get(spr.name, Vector2.ZERO)
 		decor.add_child(spr)
 
 	# --- Tiles

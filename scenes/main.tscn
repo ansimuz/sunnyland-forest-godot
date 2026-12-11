@@ -1,27 +1,22 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://b33hjbrw66tvy"]
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_jscy8"]
-[ext_resource type="Texture2D" path="res://assets/environment/background.png" id="2_pm3ni"]
-[ext_resource type="Texture2D" path="res://assets/environment/middleground.png" id="3_y6deb"]
-[ext_resource type="Texture2D" path="res://assets/props/tree.png" id="4_og1vs"]
-[ext_resource type="Texture2D" path="res://assets/props/house.png" id="5_2wyq8"]
-[ext_resource type="Texture2D" path="res://assets/props/rock.png" id="6_vxglm"]
-[ext_resource type="Texture2D" path="res://assets/props/mushroom-red.png" id="7_2f3dj"]
-[ext_resource type="Texture2D" path="res://assets/props/plant.png" id="8_yq6so"]
-[ext_resource type="Texture2D" path="res://assets/props/mushroom-brown.png" id="9_fv21b"]
+[ext_resource type="Script" uid="uid://xydmqm7485b2" path="res://scripts/main.gd" id="1_jscy8"]
+[ext_resource type="Texture2D" uid="uid://cjwxro0j01i0x" path="res://assets/environment/background.png" id="2_pm3ni"]
+[ext_resource type="Texture2D" uid="uid://m46y8ofxwr7a" path="res://assets/environment/middleground.png" id="3_y6deb"]
+[ext_resource type="Texture2D" uid="uid://c8ws4iyjpwlqt" path="res://assets/props/tree.png" id="4_og1vs"]
+[ext_resource type="Texture2D" uid="uid://dv3nr2ien6dxj" path="res://assets/props/house.png" id="5_2wyq8"]
+[ext_resource type="Texture2D" uid="uid://b4lqctg5eo5am" path="res://assets/props/rock.png" id="6_vxglm"]
+[ext_resource type="Texture2D" uid="uid://b7yuxp5xhxbbl" path="res://assets/props/mushroom-red.png" id="7_2f3dj"]
+[ext_resource type="Texture2D" uid="uid://jx6h3kpntag7" path="res://assets/props/plant.png" id="8_yq6so"]
+[ext_resource type="Texture2D" uid="uid://d4cnept1awj2f" path="res://assets/props/mushroom-brown.png" id="9_fv21b"]
 [ext_resource type="TileSet" path="res://resources/tileset.tres" id="10_tel4y"]
 [ext_resource type="PackedScene" path="res://scenes/star.tscn" id="11_qkpxi"]
-[ext_resource type="Script" path="res://scripts/pickup.gd" id="12_5q0nq"]
 [ext_resource type="PackedScene" path="res://scenes/carrot.tscn" id="13_dgi5k"]
 [ext_resource type="PackedScene" path="res://scenes/slug.tscn" id="14_j8jky"]
-[ext_resource type="Script" path="res://scripts/slug.gd" id="15_kmb1v"]
 [ext_resource type="PackedScene" path="res://scenes/bee.tscn" id="16_fuf3a"]
-[ext_resource type="Script" path="res://scripts/bee.gd" id="17_pibwh"]
 [ext_resource type="PackedScene" path="res://scenes/piranha.tscn" id="18_c6pm6"]
-[ext_resource type="Script" path="res://scripts/piranha.gd" id="19_5he1u"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="20_5poiv"]
-[ext_resource type="Script" path="res://scripts/player.gd" id="21_2cjbq"]
-[ext_resource type="Script" path="res://scripts/hud.gd" id="22_chjal"]
+[ext_resource type="Script" uid="uid://bemnd8i7ri2qo" path="res://scripts/hud.gd" id="22_chjal"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cjqg0"]
 size = Vector2(16, 480)
@@ -56,17 +51,17 @@ centered = false
 z_index = -1
 
 [node name="tree_9" type="Sprite2D" parent="Decor" unique_id=717033462]
-position = Vector2(46, -28)
+position = Vector2(21, -11)
 texture = ExtResource("4_og1vs")
 centered = false
 
 [node name="tree_64" type="Sprite2D" parent="Decor" unique_id=1783582831]
-position = Vector2(926, -28)
+position = Vector2(945, -11)
 texture = ExtResource("4_og1vs")
 centered = false
 
 [node name="tree_97" type="Sprite2D" parent="Decor" unique_id=541695059]
-position = Vector2(1454, -28)
+position = Vector2(1417, 3)
 texture = ExtResource("4_og1vs")
 centered = false
 
@@ -179,162 +174,94 @@ position = Vector2(1832, 176)
 
 [node name="Pickups" type="Node2D" parent="." unique_id=2119238066]
 
-[node name="Star" type="Area2D" parent="Pickups" unique_id=936030052 instance=ExtResource("11_qkpxi")]
+[node name="Star" parent="Pickups" unique_id=936030052 instance=ExtResource("11_qkpxi")]
 position = Vector2(136, 168)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@4" type="Area2D" parent="Pickups" unique_id=1756764673 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@4" parent="Pickups" unique_id=1756764673 instance=ExtResource("11_qkpxi")]
 position = Vector2(264, 136)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@5" type="Area2D" parent="Pickups" unique_id=2073703677 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@5" parent="Pickups" unique_id=2073703677 instance=ExtResource("11_qkpxi")]
 position = Vector2(376, 152)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@6" type="Area2D" parent="Pickups" unique_id=1365103375 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@6" parent="Pickups" unique_id=1365103375 instance=ExtResource("11_qkpxi")]
 position = Vector2(520, 136)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@7" type="Area2D" parent="Pickups" unique_id=704024937 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@7" parent="Pickups" unique_id=704024937 instance=ExtResource("11_qkpxi")]
 position = Vector2(616, 168)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@8" type="Area2D" parent="Pickups" unique_id=209479065 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@8" parent="Pickups" unique_id=209479065 instance=ExtResource("11_qkpxi")]
 position = Vector2(808, 104)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@9" type="Area2D" parent="Pickups" unique_id=850431174 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@9" parent="Pickups" unique_id=850431174 instance=ExtResource("11_qkpxi")]
 position = Vector2(936, 136)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@10" type="Area2D" parent="Pickups" unique_id=407150989 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@10" parent="Pickups" unique_id=407150989 instance=ExtResource("11_qkpxi")]
 position = Vector2(1080, 136)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@11" type="Area2D" parent="Pickups" unique_id=1351984465 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@11" parent="Pickups" unique_id=1351984465 instance=ExtResource("11_qkpxi")]
 position = Vector2(1208, 120)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@12" type="Area2D" parent="Pickups" unique_id=1418340814 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@12" parent="Pickups" unique_id=1418340814 instance=ExtResource("11_qkpxi")]
 position = Vector2(1416, 136)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@13" type="Area2D" parent="Pickups" unique_id=874759183 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@13" parent="Pickups" unique_id=874759183 instance=ExtResource("11_qkpxi")]
 position = Vector2(1464, 104)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@14" type="Area2D" parent="Pickups" unique_id=1782881868 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@14" parent="Pickups" unique_id=1782881868 instance=ExtResource("11_qkpxi")]
 position = Vector2(1672, 136)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@15" type="Area2D" parent="Pickups" unique_id=633242587 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@15" parent="Pickups" unique_id=633242587 instance=ExtResource("11_qkpxi")]
 position = Vector2(1752, 136)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="@Area2D@16" type="Area2D" parent="Pickups" unique_id=1282926896 instance=ExtResource("11_qkpxi")]
+[node name="@Area2D@16" parent="Pickups" unique_id=1282926896 instance=ExtResource("11_qkpxi")]
 position = Vector2(1960, 168)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
 
-[node name="Carrot" type="Area2D" parent="Pickups" unique_id=971705306 instance=ExtResource("13_dgi5k")]
+[node name="Carrot" parent="Pickups" unique_id=971705306 instance=ExtResource("13_dgi5k")]
 position = Vector2(1128, 168)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
-kind = 1
 
-[node name="@Area2D@17" type="Area2D" parent="Pickups" unique_id=1198340143 instance=ExtResource("13_dgi5k")]
+[node name="@Area2D@17" parent="Pickups" unique_id=1198340143 instance=ExtResource("13_dgi5k")]
 position = Vector2(1512, 104)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
-kind = 1
 
-[node name="@Area2D@18" type="Area2D" parent="Pickups" unique_id=2038637470 instance=ExtResource("13_dgi5k")]
+[node name="@Area2D@18" parent="Pickups" unique_id=2038637470 instance=ExtResource("13_dgi5k")]
 position = Vector2(1720, 136)
-collision_layer = 16
-collision_mask = 2
-script = ExtResource("12_5q0nq")
-kind = 1
 
 [node name="Enemies" type="Node2D" parent="." unique_id=960452415]
 
-[node name="Slug" type="Node2D" parent="Enemies" unique_id=1660886277 groups=["enemies"] instance=ExtResource("14_j8jky")]
+[node name="Slug" parent="Enemies" unique_id=1660886277 instance=ExtResource("14_j8jky")]
 position = Vector2(488, 192)
-script = ExtResource("15_kmb1v")
 
-[node name="@Node2D@19" type="Node2D" parent="Enemies" unique_id=1091545928 groups=["enemies"] instance=ExtResource("14_j8jky")]
+[node name="@Node2D@19" parent="Enemies" unique_id=1091545928 instance=ExtResource("14_j8jky")]
 position = Vector2(600, 192)
-script = ExtResource("15_kmb1v")
 
-[node name="@Node2D@20" type="Node2D" parent="Enemies" unique_id=899966081 groups=["enemies"] instance=ExtResource("14_j8jky")]
+[node name="@Node2D@20" parent="Enemies" unique_id=899966081 instance=ExtResource("14_j8jky")]
 position = Vector2(1144, 192)
-script = ExtResource("15_kmb1v")
 
-[node name="@Node2D@21" type="Node2D" parent="Enemies" unique_id=1602512456 groups=["enemies"] instance=ExtResource("14_j8jky")]
+[node name="@Node2D@21" parent="Enemies" unique_id=1602512456 instance=ExtResource("14_j8jky")]
 position = Vector2(1272, 192)
-script = ExtResource("15_kmb1v")
 
-[node name="@Node2D@22" type="Node2D" parent="Enemies" unique_id=1819207182 groups=["enemies"] instance=ExtResource("14_j8jky")]
+[node name="@Node2D@22" parent="Enemies" unique_id=1819207182 instance=ExtResource("14_j8jky")]
 position = Vector2(1480, 192)
-script = ExtResource("15_kmb1v")
 
-[node name="@Node2D@23" type="Node2D" parent="Enemies" unique_id=79699867 groups=["enemies"] instance=ExtResource("14_j8jky")]
+[node name="@Node2D@23" parent="Enemies" unique_id=79699867 instance=ExtResource("14_j8jky")]
 position = Vector2(1704, 160)
-script = ExtResource("15_kmb1v")
 
-[node name="Bee" type="Node2D" parent="Enemies" unique_id=1037967133 groups=["enemies"] instance=ExtResource("16_fuf3a")]
+[node name="Bee" parent="Enemies" unique_id=1037967133 instance=ExtResource("16_fuf3a")]
 position = Vector2(936, 120)
-script = ExtResource("17_pibwh")
 
-[node name="@Node2D@24" type="Node2D" parent="Enemies" unique_id=1929898170 groups=["enemies"] instance=ExtResource("16_fuf3a")]
+[node name="@Node2D@24" parent="Enemies" unique_id=1929898170 instance=ExtResource("16_fuf3a")]
 position = Vector2(1352, 136)
-script = ExtResource("17_pibwh")
 
-[node name="@Node2D@25" type="Node2D" parent="Enemies" unique_id=1341213137 groups=["enemies"] instance=ExtResource("16_fuf3a")]
+[node name="@Node2D@25" parent="Enemies" unique_id=1341213137 instance=ExtResource("16_fuf3a")]
 position = Vector2(1576, 120)
-script = ExtResource("17_pibwh")
 
-[node name="Piranha" type="Node2D" parent="Enemies" unique_id=1375887941 groups=["enemies"] instance=ExtResource("18_c6pm6")]
+[node name="Piranha" parent="Enemies" unique_id=1375887941 instance=ExtResource("18_c6pm6")]
 position = Vector2(840, 128)
-script = ExtResource("19_5he1u")
 
-[node name="@Node2D@26" type="Node2D" parent="Enemies" unique_id=64572533 groups=["enemies"] instance=ExtResource("18_c6pm6")]
+[node name="@Node2D@26" parent="Enemies" unique_id=64572533 instance=ExtResource("18_c6pm6")]
 position = Vector2(1768, 160)
-script = ExtResource("19_5he1u")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=11317156 groups=["player"] instance=ExtResource("20_5poiv")]
+[node name="Player" parent="." unique_id=11317156 instance=ExtResource("20_5poiv")]
 position = Vector2(56, 182)
-collision_layer = 2
-floor_snap_length = 4.0
-script = ExtResource("21_2cjbq")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1421963184]
 script = ExtResource("22_chjal")

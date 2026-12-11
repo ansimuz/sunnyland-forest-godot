@@ -6,15 +6,15 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_x0dx6"]
 radius = 7.0
 
-[node name="Carrot" type="Area2D" unique_id=971705306]
+[node name="Carrot" type="Area2D" unique_id=1006739186]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("1_elckd")
 kind = 1
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=425019274]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=306510381]
 sprite_frames = ExtResource("2_mb1r7")
 autoplay = "default"
 
-[node name="Collision" type="CollisionShape2D" parent="." unique_id=1628873244]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=221563413]
 shape = SubResource("CircleShape2D_x0dx6")

@@ -3,6 +3,6 @@
 [ext_resource type="SpriteFrames" path="res://resources/enemy_death_frames.tres" id="1_5o8jb"]
 [ext_resource type="Script" path="res://scripts/oneshot_fx.gd" id="2_w8rse"]
 
-[node name="EnemyDeath" type="AnimatedSprite2D" unique_id=1095853146]
+[node name="EnemyDeath" type="AnimatedSprite2D" unique_id=384833929]
 sprite_frames = ExtResource("1_5o8jb")
 script = ExtResource("2_w8rse")

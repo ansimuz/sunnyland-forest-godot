@@ -6,18 +6,18 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qf6nb"]
 size = Vector2(18, 16)
 
-[node name="Bee" type="Node2D" unique_id=1037967133 groups=["enemies"]]
+[node name="Bee" type="Node2D" unique_id=508315341 groups=["enemies"]]
 script = ExtResource("1_vie5o")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=902612976]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=979571863]
 sprite_frames = ExtResource("2_ogg2i")
 animation = &"fly"
 autoplay = "fly"
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1943959861]
+[node name="Hitbox" type="Area2D" parent="." unique_id=763615485]
 collision_layer = 8
 collision_mask = 0
 monitoring = false
 
-[node name="Collision" type="CollisionShape2D" parent="Hitbox" unique_id=981774441]
+[node name="Collision" type="CollisionShape2D" parent="Hitbox" unique_id=1009692797]
 shape = SubResource("RectangleShape2D_qf6nb")
