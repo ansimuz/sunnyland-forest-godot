@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/misc/enemy-death.png" id="1_occhq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yy36a"]
+atlas = ExtResource("1_occhq")
+region = Rect2(0, 0, 31, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bdrpr"]
+atlas = ExtResource("1_occhq")
+region = Rect2(31, 0, 31, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cos8p"]
+atlas = ExtResource("1_occhq")
+region = Rect2(62, 0, 31, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipnm7"]
+atlas = ExtResource("1_occhq")
+region = Rect2(93, 0, 31, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rwuv"]
+atlas = ExtResource("1_occhq")
+region = Rect2(124, 0, 31, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsixf"]
+atlas = ExtResource("1_occhq")
+region = Rect2(155, 0, 31, 29)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yy36a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bdrpr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cos8p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipnm7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rwuv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsixf")
+}],
+"loop": false,
+"name": &"default",
+"speed": 15.0
+}]

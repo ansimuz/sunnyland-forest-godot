@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/bee.png" id="1_4ljuw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jv0w5"]
+atlas = ExtResource("1_4ljuw")
+region = Rect2(0, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_moccx"]
+atlas = ExtResource("1_4ljuw")
+region = Rect2(37, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_802tf"]
+atlas = ExtResource("1_4ljuw")
+region = Rect2(74, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i8e60"]
+atlas = ExtResource("1_4ljuw")
+region = Rect2(111, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4t8ae"]
+atlas = ExtResource("1_4ljuw")
+region = Rect2(148, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbsdq"]
+atlas = ExtResource("1_4ljuw")
+region = Rect2(185, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vi6p3"]
+atlas = ExtResource("1_4ljuw")
+region = Rect2(222, 0, 37, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m308a"]
+atlas = ExtResource("1_4ljuw")
+region = Rect2(259, 0, 37, 39)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jv0w5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_moccx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_802tf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i8e60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4t8ae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qbsdq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vi6p3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m308a")
+}],
+"loop": true,
+"name": &"fly",
+"speed": 14.0
+}]

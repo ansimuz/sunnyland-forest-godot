@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="1_j6vao"]
+[ext_resource type="SpriteFrames" path="res://resources/star_frames.tres" id="2_ef0hr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8d8bx"]
+radius = 6.0
+
+[node name="Star" type="Area2D" unique_id=936030052]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_j6vao")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2037488437]
+sprite_frames = ExtResource("2_ef0hr")
+autoplay = "default"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1897814988]
+shape = SubResource("CircleShape2D_8d8bx")

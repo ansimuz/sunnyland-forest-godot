@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/piranha.gd" id="1_2xr4y"]
+[ext_resource type="SpriteFrames" path="res://resources/piranha_frames.tres" id="2_clyk4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j63f2"]
+size = Vector2(18, 30)
+
+[node name="Piranha" type="Node2D" unique_id=1375887941 groups=["enemies"]]
+script = ExtResource("1_2xr4y")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=161369942]
+sprite_frames = ExtResource("2_clyk4")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-30, -45)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=80299103]
+position = Vector2(0, -16)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="Collision" type="CollisionShape2D" parent="Hitbox" unique_id=1993145143]
+shape = SubResource("RectangleShape2D_j63f2")

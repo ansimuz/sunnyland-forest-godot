@@ -1,0 +1,80 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemies/piranha-plant-attack.png" id="1_xqnbe"]
+[ext_resource type="Texture2D" path="res://assets/enemies/piranha-plant.png" id="2_k415e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hjom"]
+atlas = ExtResource("1_xqnbe")
+region = Rect2(0, 0, 61, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03r2q"]
+atlas = ExtResource("1_xqnbe")
+region = Rect2(61, 0, 61, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndrky"]
+atlas = ExtResource("1_xqnbe")
+region = Rect2(122, 0, 61, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mhg5r"]
+atlas = ExtResource("1_xqnbe")
+region = Rect2(183, 0, 61, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_683li"]
+atlas = ExtResource("2_k415e")
+region = Rect2(0, 0, 61, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xb6tl"]
+atlas = ExtResource("2_k415e")
+region = Rect2(61, 0, 61, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e88js"]
+atlas = ExtResource("2_k415e")
+region = Rect2(122, 0, 61, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5xnk0"]
+atlas = ExtResource("2_k415e")
+region = Rect2(183, 0, 61, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jcfpd"]
+atlas = ExtResource("2_k415e")
+region = Rect2(244, 0, 61, 45)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hjom")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03r2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndrky")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mhg5r")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_683li")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xb6tl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e88js")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5xnk0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jcfpd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]

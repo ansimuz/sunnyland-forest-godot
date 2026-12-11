@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/misc/carrot.png" id="1_f2rhx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axe2u"]
+atlas = ExtResource("1_f2rhx")
+region = Rect2(0, 0, 17, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsah6"]
+atlas = ExtResource("1_f2rhx")
+region = Rect2(17, 0, 17, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_240hw"]
+atlas = ExtResource("1_f2rhx")
+region = Rect2(34, 0, 17, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7p6j"]
+atlas = ExtResource("1_f2rhx")
+region = Rect2(51, 0, 17, 19)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axe2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsah6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_240hw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u7p6j")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
