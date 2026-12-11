@@ -4,6 +4,8 @@ Demo de plataformas hecho en **Godot 4.6** con el pack de pixel art **Sunny Land
 
 Una conejita recorre el bosque saltando sobre los enemigos y juntando estrellitas.
 
+**▶ Juega en el navegador:** https://ansimuz.github.io/sunnyland-forest-godot/
+
 ## Cómo se juega
 
 | Acción | Teclas |
